@@ -1,0 +1,22 @@
+---
+description: Project rules bridge — points to the single source of truth in .ai-rules/
+globs:
+alwaysApply: true
+---
+
+# Cursor Rules Bridge
+
+Do not duplicate rules here. The canonical rules live in `.ai-rules/` at the repo root. Read them in this order before making changes:
+
+1. `.ai-rules/role-definition.md`
+2. `.ai-rules/critical-rules.md`
+3. `.ai-rules/coding-standards.md`
+4. `.ai-rules/project-architecture.md`
+5. `.ai-rules/workflows.md`
+6. `.ai-rules/quality-assurance.md`
+7. `.ai-rules/security.md`
+8. `.ai-rules/performance.md`
+
+If any instruction in this file ever conflicts with `.ai-rules/`, `.ai-rules/` wins — update this file to match instead of following the stale version.
+
+For reusable task playbooks (writing a spec, writing tests, refactoring, reviewing code, hunting a bug), check `skills/` for a matching `.md` file and follow it as a checklist.
