@@ -15,6 +15,7 @@ REQUIRED_FILES=(
   ".ai-rules/project-architecture.md"
   ".ai-rules/workflows.md"
   ".ai-rules/quality-assurance.md"
+  ".ai-rules/anti-rationalization.md"
   "CLAUDE.md"
   "AGENTS.md"
 )

@@ -5,38 +5,57 @@ A portable, tool-agnostic bundle of rules, skills, and templates for AI-assisted
 ## Why this exists
 Every AI coding tool invented its own config file (`CLAUDE.md`, `.cursorrules`, `AGENTS.md`, `copilot-instructions.md`...). Maintaining separate rules in each one means they drift out of sync. This kit inverts that: **`.ai-rules/` is the single source of truth**, and every tool-specific file is a thin pointer into it.
 
+On top of that single-source-of-truth idea, this kit borrows three things good AI-workflow setups tend to get right, wherever they came from: **process over prose** (skills are step-by-step workflows with exit criteria, not reference docs to read passively), **evidence over confidence** (nothing counts as "done" without an actual test run/build output — see `anti-rationalization.md`), and **pre-filled, proven architecture defaults** (`.ai-rules/stacks/`) so a new project doesn't start from a blank `<TODO>` for things that have a well-established right answer.
+
 ## Structure
 ```
 ai-workflow-kit/
-├── .ai-rules/                  # Single source of truth — edit these
-│   ├── role-definition.md      # How the AI should behave
-│   ├── critical-rules.md       # Non-negotiables: security, testing, no hallucinations
-│   ├── coding-standards.md     # Stack, style, naming, architecture patterns (fork per project)
-│   ├── project-architecture.md # System diagram, invariants, decisions (fork per project)
-│   ├── workflows.md            # Plan → Implement → Test → Review loop, standard commands
-│   ├── quality-assurance.md    # Pre-"done" checklist
-│   ├── security.md             # Security specifics
-│   └── performance.md          # Performance specifics
-├── CLAUDE.md                   # Bridge for Claude Code / claude.ai projects
-├── AGENTS.md                   # Bridge for Codex/Aider/other AGENTS.md-compatible agents
+├── .ai-rules/                        # Single source of truth — edit these
+│   ├── role-definition.md            # How the AI should behave, incl. persona-switching for review/security tasks
+│   ├── critical-rules.md             # Non-negotiables: security, testing, no hallucinations, evidence-based verification
+│   ├── anti-rationalization.md       # Named excuses AI agents use to skip steps, and what to do instead
+│   ├── coding-standards.md           # Points at .ai-rules/stacks/; only project-specific overrides live here
+│   ├── stacks/                       # Pre-filled Clean Architecture + feature-first standards, per stack
+│   │   ├── README.md                 # Shared philosophy across all stack files
+│   │   ├── flutter.md
+│   │   ├── react.md
+│   │   ├── nextjs.md
+│   │   └── nodejs.md
+│   ├── project-architecture.md       # System diagram, invariants, decisions (fork per project)
+│   ├── workflows.md                  # Define → Plan → Build → Verify → Review → Ship loop, standard commands
+│   ├── quality-assurance.md          # Pre-"done" checklist
+│   ├── security.md                   # Security specifics
+│   └── performance.md                # Performance specifics
+├── CONTEXT.md                        # (created at project root by setup.sh) shared domain vocabulary
+├── CLAUDE.md                         # Bridge for Claude Code / claude.ai projects
+├── AGENTS.md                         # Bridge for Codex/Aider/other AGENTS.md-compatible agents
 ├── .cursor/rules/project-rules.mdc   # Bridge for Cursor
 ├── .github/copilot-instructions.md   # Bridge for GitHub Copilot
-├── skills/                     # Reusable task playbooks
+├── skills/                           # Reusable task playbooks
+│   ├── align-on-spec.md              # Alignment interview for ambiguous/high-stakes requests
 │   ├── spec-generator.md
+│   ├── tdd-workflow.md               # Red-Green-Refactor discipline
 │   ├── test-writer.md
 │   ├── refactor-agent.md
-│   ├── code-reviewer.md
+│   ├── code-reviewer.md              # Staff Engineer persona
+│   ├── security-auditor.md           # Security Auditor persona, run as a separate pass
+│   ├── architecture-health-check.md  # Periodic ball-of-mud / feature-boundary check
 │   └── bug-hunter.md
 ├── templates/
 │   ├── spec-template.md
 │   ├── pr-template.md
-│   └── adr-template.md
+│   ├── adr-template.md
+│   └── context-template.md           # Template for CONTEXT.md (domain vocabulary)
 ├── scripts/
-│   ├── setup.sh                # Copy this kit into a target project
-│   ├── check-rules.sh          # CI check: files present, TODOs resolved
-│   └── sync-rules.sh           # Drift detection between .ai-rules and bridge files
-└── .github/workflows/ai-rules-check.yml   # CI wiring for the above
+│   ├── setup.sh                      # Copy this kit into a target project
+│   ├── check-rules.sh                # CI check: files present, TODOs resolved
+│   └── sync-rules.sh                 # Drift detection between .ai-rules and bridge files
+├── .github/workflows/ai-rules-check.yml   # CI wiring for the above
+└── docs/
+    └── onboarding.md                 # Full explanation of every file/folder — send this to teammates
 ```
+
+> **New to this kit?** Read `docs/onboarding.md` first — it explains what every file and folder is for, and why, in plain language you can pass on to teammates.
 
 ## Quick start
 

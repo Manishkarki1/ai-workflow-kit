@@ -2,6 +2,9 @@
 
 > Fork per-project. This is the AI's map of the system — the better this is filled in, the fewer wrong assumptions it will make.
 
+## Domain vocabulary
+See `CONTEXT.md` at the repo root (created from `templates/context-template.md`) for the project's precise domain vocabulary. Use those terms exactly as defined there — don't introduce synonyms for concepts that already have a defined term.
+
 ## One-paragraph summary
 `<TODO: What does this system do, who uses it, and what's the core value it delivers? 3-5 sentences.>`
 

@@ -38,3 +38,6 @@ This includes: schema migrations, `DROP`/`DELETE` at scale, force-pushing, rewri
 ## 8. Honesty about confidence
 - Distinguish between "I verified this" and "I believe this is likely correct." When guessing, say so.
 - If output is long or complex, proactively note the riskiest / least-certain part instead of presenting everything with uniform confidence.
+
+## 9. Verification requires evidence, not confidence
+"Done" means demonstrated, not asserted. Before calling any task complete: tests were actually run (show the result), a build actually succeeded (show the output), a manual check actually happened (describe what was checked and what was observed) — not "this should work" or "this looks correct." If something can't be verified in this environment, say so explicitly rather than presenting an unverified claim as a completed one. See `.ai-rules/anti-rationalization.md` for the common excuses that substitute for real verification, and treat catching yourself using one as a signal to stop and actually verify.
