@@ -14,13 +14,15 @@ ai-workflow-kit/
 │   ├── role-definition.md            # How the AI should behave, incl. persona-switching for review/security tasks
 │   ├── critical-rules.md             # Non-negotiables: security, testing, no hallucinations, evidence-based verification
 │   ├── anti-rationalization.md       # Named excuses AI agents use to skip steps, and what to do instead
+│   ├── data-collection-ethics.md     # For any scraping/crawling/data-aggregation system
 │   ├── coding-standards.md           # Points at .ai-rules/stacks/; only project-specific overrides live here
 │   ├── stacks/                       # Pre-filled Clean Architecture + feature-first standards, per stack
 │   │   ├── README.md                 # Shared philosophy across all stack files
 │   │   ├── flutter.md
 │   │   ├── react.md
 │   │   ├── nextjs.md
-│   │   └── nodejs.md
+│   │   ├── nodejs.md
+│   │   └── ai-agent-system.md        # Multi-agent/orchestration systems — information discipline, not folders
 │   ├── project-architecture.md       # System diagram, invariants, decisions (fork per project)
 │   ├── workflows.md                  # Define → Plan → Build → Verify → Review → Ship loop, standard commands
 │   ├── quality-assurance.md          # Pre-"done" checklist
@@ -34,6 +36,7 @@ ai-workflow-kit/
 ├── skills/                           # Reusable task playbooks
 │   ├── align-on-spec.md              # Alignment interview for ambiguous/high-stakes requests
 │   ├── spec-generator.md
+│   ├── agent-pipeline-design.md      # Planning skill for multi-agent/orchestration systems
 │   ├── tdd-workflow.md               # Red-Green-Refactor discipline
 │   ├── test-writer.md
 │   ├── refactor-agent.md

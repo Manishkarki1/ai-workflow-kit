@@ -38,7 +38,7 @@ chmod +x "$TARGET/scripts/"*.sh
 echo ""
 echo "Done. Existing files were NOT overwritten (cp -n)."
 echo "Next steps:"
-echo "  1. In coding-standards.md, point at the matching file(s) in .ai-rules/stacks/ (flutter/react/nextjs/nodejs)"
+echo "  1. In coding-standards.md, point at the matching file(s) in .ai-rules/stacks/ (flutter/react/nextjs/nodejs/ai-agent-system)"
 echo "     — those come pre-filled with proven architecture standards, so most <TODO>s in coding-standards.md"
 echo "     itself are now just project-specific overrides, not the whole standard."
 echo "  2. Fill in the remaining <TODO> sections in project-architecture.md"

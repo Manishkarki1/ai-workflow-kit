@@ -1,6 +1,6 @@
 # Stack Standards
 
-Each file here is a **complete, opinionated, ready-to-use architecture standard** for a specific stack — Clean Architecture principles + a feature-first folder structure + the layering pattern (MVVM/MVC-Service-Repository) that fits that stack, filled in with concrete folder names and rules, not `<TODO>` placeholders.
+Each file here is a **complete, opinionated, ready-to-use architecture standard** for a specific stack — Clean Architecture principles + a feature-first folder structure + the layering pattern (MVVM/MVC-Service-Repository) that fits that stack, filled in with concrete folder names and rules, not `<TODO>` placeholders. `ai-agent-system.md` is the exception in shape (see its own header) — it governs information discipline for agentic/orchestration systems rather than folder structure, since that's where those systems actually fail.
 
 ## How to use these
 1. In `.ai-rules/coding-standards.md`, state which stack file(s) apply to this project (a project can use two — e.g. `nextjs.md` for frontend + `nodejs.md` for a separate API service).
