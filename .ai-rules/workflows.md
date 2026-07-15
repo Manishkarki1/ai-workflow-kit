@@ -11,7 +11,7 @@ This is the same Plan → Implement → Test → Review loop this kit has always
 | **Build** | Code written in small, scoped chunks, one checklist step at a time | `skills/tdd-workflow.md` where feasible |
 | **Verify** | Real evidence the code works — tests actually run, output actually shown | `critical-rules.md` §9, `skills/test-writer.md` |
 | **Review** | Self-review + (for anything security/architecture-sensitive) a persona-based pass | `skills/code-reviewer.md`, `skills/security-auditor.md` |
-| **Ship** | PR description written, scope/follow-ups documented | `templates/pr-template.md` |
+| **Ship** | Branch/commit/PR opened with real evidence attached; merge happens only with explicit human go-ahead | `skills/ship-pr.md`, `templates/pr-template.md` |
 
 ### 0. Define
 - Restate the task in your own words in 1-3 sentences before planning, so misunderstandings surface immediately.
@@ -31,6 +31,7 @@ This is the same Plan → Implement → Test → Review loop this kit has always
 - If reality diverges from the plan mid-implementation (an assumption turns out false, a dependency doesn't support something), stop, say so, and re-plan that step rather than forcing it.
 - Keep diffs minimal and scoped to the current step.
 - Respect feature boundaries: don't import another feature's internals directly (see the relevant `.ai-rules/stacks/` file) — if shared code is genuinely needed, elevate it to `shared/`/`core/` instead of reaching across the boundary.
+- For large tool outputs (logs, big files, verbose responses) or long multi-step work, follow `skills/context-hygiene.md` — file large outputs and extract what's needed rather than dumping everything into context, and keep research/exploration separate from implementation.
 
 ### 3. Verify
 - Run existing tests before declaring anything done.
@@ -44,8 +45,13 @@ This is the same Plan → Implement → Test → Review loop this kit has always
 - Summarize the change for a human reviewer: what changed, why, what to pay special attention to, what wasn't done/is out of scope.
 
 ### 5. Ship
-- Use `templates/pr-template.md` for the actual PR description.
+- Follow `skills/ship-pr.md` for the actual mechanics: branch naming, commit conventions, pushing, opening the PR, checking CI, and the review-comment loop.
+- Use `templates/pr-template.md` for the PR description content.
 - Note any follow-ups or deliberately out-of-scope items so they don't get lost.
+- **Merging is not part of "shipping" autonomously** — opening a PR is safe to do without asking; merging it (or deploying after) requires explicit human confirmation every time, per `critical-rules.md` §6, regardless of how routine the change feels.
+
+## Model selection (if the tooling lets you choose)
+Match model tier to task complexity — don't default to the most capable/expensive model for every step. As a rough principle: reserve the strongest reasoning model for planning, architecture decisions, and anything genuinely ambiguous; use a mid-tier model for routine implementation; use the fastest/cheapest model for trivial, well-specified, mechanical tasks (simple refactors, boilerplate, formatting fixes). Treat this as a principle, not a fixed rule with specific model names or cost figures baked in — those change often enough that a hardcoded number here would go stale; check current options/pricing at the time, don't rely on a number this file might have stated a year ago.
 
 ## Standard commands
 > Fill in per-project so the AI runs the right thing instead of guessing.
